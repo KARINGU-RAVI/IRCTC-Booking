@@ -1,0 +1,56 @@
+.root-font{font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;}
+:root{
+	/* warmer, more human palette */
+	--bg: #f2efe9;
+	--card: #ffffff;
+	--muted: #6b6b66;
+	--primary: #ff6b35; /* warm orange */
+	--primary-600: #e65a1f;
+	--accent: #1b998b; /* teal */
+	--danger: #d64545;
+	--surface-shadow: 0 8px 26px rgba(16,24,32,0.06);
+}
+html,body{height:100%}
+body{font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;margin:0;padding:0;background:var(--bg);color:#111827}
+.app{min-height:100vh;max-width:980px;margin:0 auto;padding:28px;background:var(--card);border-radius:10px;box-shadow:var(--surface-shadow);display:flex;flex-direction:column}
+.row{display:flex;gap:10px;align-items:center}
+.col{flex:1}
+input,select,button,textarea{padding:10px;border:1px solid rgba(16,24,32,0.06);padding-left:12px;border-radius:8px;outline:none;background:transparent}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgba(15,98,254,0.06);border-color:var(--primary-600)}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.train{border:1px solid rgba(16,24,32,0.04);padding:12px;margin:10px 0;border-radius:10px;background:linear-gradient(180deg,#fff, #fff)}
+.small{font-size:0.9em;color:var(--muted)}
+.navbtn{margin-left:8px;border-radius:8px}
+
+/* Buttons */
+.btn{cursor:pointer;border:none;padding:8px 12px;border-radius:8px;font-weight:600;background:rgba(0,0,0,0.04);color:var(--muted);box-shadow:none}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--primary);color:#fff;box-shadow:0 10px 30px rgba(246,114,70,0.12)}
+.btn.ghost{background:transparent;border:1px solid rgba(16,24,32,0.06);color:var(--muted)}
+.btn.danger{background:var(--danger);color:#fff}
+
+/* Nav */
+.nav{display:flex;gap:8px}
+
+.train .meta{display:flex;justify-content:space-between;gap:8px}
+.train strong{font-size:1.05em}
+.availability{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:6px 8px;border-radius:999px;background:linear-gradient(180deg,#fff,#f8f6f2);color:var(--muted);font-size:0.85em;border:1px solid rgba(16,24,32,0.04);box-shadow:0 1px 0 rgba(255,255,255,0.6) inset}
+
+/* Forms */
+form > div{margin-bottom:8px}
+
+/* Admin small tweaks */
+#panel{margin-top:12px}
+#result{margin-top:8px}
+
+@media (max-width:640px){
+	.row{flex-direction:column}
+	.app{margin:0;padding:14px}
+}
+
+/* Slightly imperfect spacing and sizes to feel hand-designed */
+.train{margin-top:12px;margin-bottom:12px}
+.meta strong{letter-spacing:0.2px}
+.small{line-height:1.4}
+

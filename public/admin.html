@@ -1,0 +1,58 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Admin - IRCTC Sim</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <h2>Admin</h2>
+      <div id="login">
+        <h3>Admin Login</h3>
+        <div><input id="admin-user" placeholder="username" value="admin" /></div>
+        <div><input id="admin-pass" type="password" placeholder="password" value="admin123" /></div>
+        <div><button id="btn-login" class="btn primary">Login</button></div>
+      </div>
+
+      <div id="panel" style="display:none;">
+        <h3>Add Train</h3>
+        <div><input id="t-name" placeholder="Name" /></div>
+        <div class="row"><input id="t-source" placeholder="Source" /><input id="t-dest" placeholder="Destination" /></div>
+        <div class="row"><input id="t-date" placeholder="YYYY-MM-DD" value="2025-12-01" /><input id="t-seats" placeholder="Seats" value="100" /></div>
+        <div><input id="t-classes" placeholder="Classes (comma separated)" value="Sleeper,AC" /></div>
+        <div><input id="t-quota" placeholder="Quota (comma separated)" value="GN" /></div>
+        <div><button id="btn-add" class="btn primary">Add Train</button></div>
+        <div id="result" class="small"></div>
+      </div>
+    </div>
+    <script>
+      const setToken = (t)=> localStorage.setItem('admin_token', t);
+      document.getElementById('btn-login').addEventListener('click', ()=>{
+        const username = document.getElementById('admin-user').value;
+        const password = document.getElementById('admin-pass').value;
+        fetch('/api/admin/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({username,password})}).then(r=>r.json()).then(j=>{
+          if (j.token){ setToken(j.token); document.getElementById('login').style.display='none'; document.getElementById('panel').style.display='block'; }
+          else alert(j.error||'Login failed');
+        });
+      });
+
+      document.getElementById('btn-add').addEventListener('click', ()=>{
+        const token = localStorage.getItem('admin_token');
+        const body = {
+          name: document.getElementById('t-name').value,
+          source: document.getElementById('t-source').value,
+          destination: document.getElementById('t-dest').value,
+          date: document.getElementById('t-date').value,
+          classes: document.getElementById('t-classes').value.split(',').map(s=>s.trim()),
+          quota: document.getElementById('t-quota').value.split(',').map(s=>s.trim()),
+          seats: parseInt(document.getElementById('t-seats').value||'0',10)
+        };
+        fetch('/api/admin/addTrain',{method:'POST',headers:{'content-type':'application/json','x-auth-token':token},body:JSON.stringify(body)}).then(r=>r.json()).then(j=>{
+          if (j.id) document.getElementById('result').innerText = 'Added: '+j.id; else document.getElementById('result').innerText = 'Error: '+(j.error||'');
+        });
+      });
+    </script>
+  </body>
+  </html>
